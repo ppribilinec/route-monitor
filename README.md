@@ -1,4 +1,10 @@
-# Route Monitor v3.1
+# Route Monitor v3.4
+
+Denní reporty přes osobní Gmail místo Teams webhooku. V 8:00 (Praha), aktuální den 00:00–08:00, výchozí stav vypnuto a bez SPZ. Postup: [GMAIL-NASAZENI.md](GMAIL-NASAZENI.md). Příjemci i přihlašovací údaje jsou jen v serverových secrets. Vratky z v3.3 zůstávají zachované; text o Teams níže popisuje předchozí variantu, kterou při přechodu na Gmail nezapínejte.
+
+Vratky: jeden QR kód pro depo, výběr aktivní trasy, serverový čas příjezdu, samostatný přehled a CSV. Denní Teams souhrn za každé depo v 8:00 (Praha), aktuální den 00:00–08:00, do skupinového chatu; žádná oznámení jednotlivých vratek. Vyžaduje nasazení nových Firebase Functions a pravidel a pro reporty také serverový webhook. Postup a provozní podmínky: [VRATKY-A-TEAMS.md](VRATKY-A-TEAMS.md). Starší instrukce k v3.1/v3.2 níže popisují pouze předchozí aktualizace; pro v3.3 postupujte podle nového návodu.
+
+Trasy se nyní řadí podle české abecedy ve správě, přehledu, CSV i PDF. Názvy tras musí být jedinečné v rámci depa, včetně archivovaných a deaktivovaných tras. Kontrola nerozlišuje velikost písmen, okolní a vícenásobné mezery. Uložení používá transakci s revizí depa, takže souběžná uložení v nové aplikaci znovu ověří dostupnost názvu.
 
 Kompaktní seznam tras, náhled QR na vyžádání, export QR kódů celého depa do PDF a kopírování tras. Úplný postup aktualizace, Firebase kompatibilita a testy: [DEPLOYMENT.md](DEPLOYMENT.md). Pro aktualizaci z v3 nejsou potřeba změny pravidel, functions ani migrace dat.
 

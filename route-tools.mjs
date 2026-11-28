@@ -30,7 +30,7 @@ export function routeQrUrl(route, base = location.href) {
   const url = new URL(base);
   url.search = '';
   url.hash = '';
-  url.searchParams.set('qr', route.qr);
+  url.searchParams.set(route.qrKind === 'returns' ? 'returns' : 'qr', route.qr);
   return url.href;
 }
 
@@ -153,7 +153,7 @@ export async function previewRouteQr(depot, route) {
   link.rel = 'noopener';
   dialog.append(link);
   const download = document.createElement('button');
-  download.textContent = 'Stáhnout PDF trasy';
+  download.textContent = route.qrKind === 'returns' ? 'Stáhnout PDF pro vratky' : 'Stáhnout PDF trasy';
   download.onclick = async () => {
     download.disabled = true;
     try { await exportDepotQr(depot, [route]); }
